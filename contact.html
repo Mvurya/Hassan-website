@@ -4,31 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Game On Rentals – Contact Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
-<body>
+<body class="site-page contact-page">
 
   <!-- NAVIGATION -->
-  <nav>
-    <a href="home.html">GAME ON RENTALS</a>
-    <ul>
+  <nav class="main-nav">
+    <a href="home.html" class="brand-link">GAME ON RENTALS</a>
+    <ul class="nav-links">
       <li><a href="home.html">Home</a></li>
       <li><a href="about.html">About Us</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html" class="active" aria-current="page">Contact Us</a></li>
     </ul>
-    <a href="contact.html">Rent a Game</a>
+    <a href="contact.html" class="nav-cta">Rent a Game</a>
   </nav>
 
   <!-- PAGE HEADER -->
-  <section>
+  <section class="contact-hero">
     <h1>Contact Us</h1>
     <p>Have a question about a game, need help with your rental, or want to place a bulk order? We are here and ready to help.</p>
   </section>
 
   <!-- CONTACT DETAILS AND FORM -->
-  <section>
+  <section class="contact-layout">
 
     <!-- CONTACT DETAILS -->
-    <div>
+    <div class="contact-details">
       <h2>Get in Touch</h2>
       <p>Reach out to us through any of the channels below and we will get back to you as soon as possible.</p>
 
@@ -65,33 +68,39 @@
     </div>
 
     <!-- CONTACT FORM -->
-    <div>
+    <div class="contact-form-card">
       <h2>Send Us a Message</h2>
       <p>Fill in the form below and we will respond within 24 hours.</p>
 
-      <form action="#" method="POST">
+      <form action="#" method="POST" class="contact-form">
 
-        <div>
+        <div class="form-grid two-column">
+
+        <div class="form-group">
           <label for="first-name">First Name</label>
           <input type="text" id="first-name" name="first-name" placeholder="James" required />
         </div>
 
-        <div>
+        <div class="form-group">
           <label for="last-name">Last Name</label>
           <input type="text" id="last-name" name="last-name" placeholder="Mwangi" required />
         </div>
 
-        <div>
+        </div>
+
+        <div class="form-group">
           <label for="email">Email Address</label>
           <input type="email" id="email" name="email" placeholder="james@example.com" required />
         </div>
 
-        <div>
+        <div class="form-group">
           <label for="phone">Phone Number</label>
           <input type="tel" id="phone" name="phone" placeholder="+254 700 000 000" />
         </div>
 
-        <div>
+        <div class="form-grid two-column">
+
+        <div class="form-group">
           <label for="subject">Subject</label>
           <select id="subject" name="subject" required>
             <option value="" disabled selected>Select a subject</option>
@@ -104,7 +113,7 @@
           </select>
         </div>
 
-        <div>
+        <div class="form-group">
           <label for="console">Console Type</label>
           <select id="console" name="console">
             <option value="" disabled selected>Select your console</option>
@@ -116,21 +125,23 @@
           </select>
         </div>
 
-        <div>
+        </div>
+
+        <div class="form-group">
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="6" placeholder="Tell us how we can help you..." required></textarea>
         </div>
 
-        <div>
-          <label>
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
             <input type="checkbox" name="newsletter" value="yes" />
             Subscribe to our newsletter for new game arrivals and offers
           </label>
         </div>
 
-        <div>
-          <button type="submit">Send Message</button>
-          <button type="reset">Clear Form</button>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Send Message</button>
+          <button type="reset" class="btn-secondary">Clear Form</button>
         </div>
 
       </form>
@@ -194,6 +205,7 @@
       <ul>
         <li><a href="home.html">Home</a></li>
         <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact Us</a></li>
       </ul>
     </div>
