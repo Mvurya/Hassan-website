@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    enforceSignupGate();
+
     showSignupSuccessBanner();
 
     if (body.classList.contains("home-page")) {
