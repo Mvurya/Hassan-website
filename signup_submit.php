@@ -19,6 +19,7 @@ $fullName = trim($_POST['full_name'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $phone = trim($_POST['phone'] ?? '');
 $rawPassword = $_POST['password'] ?? '';
+$redirectTo = trim($_POST['redirect_to'] ?? 'index.html');
 
 if ($fullName === '' || $email === '' || $rawPassword === '') {
     $message = urlencode('Name, email, and password are required.');
@@ -64,6 +65,21 @@ if (!$stmt->execute()) {
 $stmt->close();
 $conn->close();
 
-header('Location: users.php?status=Signup successful.');
+$safeRedirect = 'index.html';
+if (
+    preg_match('/^[a-zA-Z0-9._-]+$/', $redirectTo) === 1
+    && str_ends_with(strtolower($redirectTo), '.html')
+    && strtolower($redirectTo) !== 'signup.html'
+) {
+    $safeRedirect = $redirectTo;
+}
+
+setcookie('site_member', '1', [
+    'expires' => time() + (60 * 60 * 24 * 30),
+    'path' => '/',
+    'samesite' => 'Lax',
+]);
+
+header('Location: ' . $safeRedirect . '?signup=success');
 exit;
 ?>

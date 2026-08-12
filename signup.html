@@ -136,6 +136,7 @@
         <div id="form-feedback" class="feedback" role="status" aria-live="polite"></div>
 
         <form id="signup-form" action="signup_submit.php" method="POST">
+            <input id="redirect_to" name="redirect_to" type="hidden" value="index.html">
             <div>
                 <label for="full_name">Full Name</label>
                 <input id="full_name" name="full_name" type="text" required maxlength="100" placeholder="e.g. Alex Johnson">
@@ -159,14 +160,18 @@
             <button type="submit">Sign Up</button>
         </form>
 
-        <p class="meta">After sign-up, data is saved in MySQL and can be viewed in phpMyAdmin.</p>
-        <p class="meta"><a href="index.html">Back to Home</a></p>
+        <p class="meta">After sign-up, data is saved in MySQL and you will be redirected to the website.</p>
+        <p class="meta"><a href="users.php">View Registered Users</a></p>
     </section>
 
     <script>
         (function () {
             const params = new URLSearchParams(window.location.search);
             const feedback = document.getElementById("form-feedback");
+            const redirectInput = document.getElementById("redirect_to");
+
+            const redirectTarget = params.get("redirect") || "index.html";
+            redirectInput.value = redirectTarget;
 
             if (params.get("status") === "success") {
                 feedback.className = "feedback success";

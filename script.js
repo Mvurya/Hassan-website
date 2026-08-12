@@ -5,6 +5,9 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    enforceSignupGate();
+    showSignupSuccessBanner();
+
     if (body.classList.contains("home-page")) {
         initializeWelcomeMessage();
         initializeHomeInteractions();
@@ -41,6 +44,41 @@ function initializeWelcomeMessage() {
     welcomeMessage.textContent = "Welcome, " + userName + "! Ready to level up your next game night?";
 
     firstSection.insertBefore(welcomeMessage, firstSection.firstChild);
+}
+
+function enforceSignupGate() {
+    var currentPath = window.location.pathname.toLowerCase();
+    var currentFile = currentPath.substring(currentPath.lastIndexOf("/") + 1) || "index.html";
+    var publicFiles = ["signup.html", "signup_submit.php", "users.php", "edit_user.php", "delete_user.php", "db_connect.php", "mysql.php"];
+    var hasAccessCookie = document.cookie.split(";").some(function (cookieItem) {
+        return cookieItem.trim().indexOf("site_member=1") === 0;
+    });
+
+    if (publicFiles.indexOf(currentFile) !== -1) {
+        return;
+    }
+
+    if (!hasAccessCookie) {
+        var redirectTarget = encodeURIComponent(currentFile || "index.html");
+        window.location.href = "signup.html?redirect=" + redirectTarget;
+    }
+}
+
+function showSignupSuccessBanner() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("signup") !== "success") {
+        return;
+    }
+
+    var firstSection = document.querySelector(".site-page section");
+    if (!firstSection) {
+        return;
+    }
+
+    var notice = document.createElement("p");
+    notice.className = "welcome-banner";
+    notice.textContent = "Signup complete. You can now use the website.";
+    firstSection.insertBefore(notice, firstSection.firstChild);
 }
 
 function initializeHomeInteractions() {
