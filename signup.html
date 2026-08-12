@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | MyWebsite Project</title>
+    <style>
+        :root {
+            --bg-a: #f8fffb;
+            --bg-b: #e6f3ff;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #4b5563;
+            --accent: #0f766e;
+            --accent-strong: #115e59;
+            --danger-bg: #fee2e2;
+            --danger-text: #991b1b;
+            --ok-bg: #dcfce7;
+            --ok-text: #166534;
+            --border: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 10% 0%, #eefcf6 0, transparent 36%),
+                        radial-gradient(circle at 90% 100%, #e0f0ff 0, transparent 34%),
+                        linear-gradient(140deg, var(--bg-a), var(--bg-b));
+            display: grid;
+            place-items: center;
+            padding: 1rem;
+        }
+
+        .signup-card {
+            width: min(560px, 100%);
+            background: var(--card);
+            border: 1px solid rgba(15, 118, 110, 0.18);
+            border-radius: 16px;
+            padding: 1.35rem;
+            box-shadow: 0 16px 34px rgba(2, 6, 23, 0.11);
+        }
+
+        h1 {
+            margin: 0 0 0.35rem;
+            font-size: 1.55rem;
+        }
+
+        .subtitle {
+            margin: 0 0 1rem;
+            color: var(--muted);
+        }
+
+        .feedback {
+            border-radius: 10px;
+            padding: 0.7rem 0.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.error {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+            display: block;
+        }
+
+        .feedback.success {
+            background: var(--ok-bg);
+            color: var(--ok-text);
+            display: block;
+        }
+
+        form {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.65rem 0.75rem;
+            font: inherit;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 0.75rem 1rem;
+            font: inherit;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(90deg, var(--accent), #0d9488);
+            cursor: pointer;
+        }
+
+        button:hover {
+            filter: brightness(1.03);
+        }
+
+        .meta {
+            margin-top: 0.9rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .meta a {
+            color: var(--accent-strong);
+            font-weight: 650;
+        }
+    </style>
+</head>
+<body>
+    <section class="signup-card" aria-labelledby="signup-title">
+        <h1 id="signup-title">Create Your Account</h1>
+        <p class="subtitle">Sign up to join MyWebsite Project.</p>
+
+        <div id="form-feedback" class="feedback" role="status" aria-live="polite"></div>
+
+        <form id="signup-form" action="signup_submit.php" method="POST">
+            <div>
+                <label for="full_name">Full Name</label>
+                <input id="full_name" name="full_name" type="text" required maxlength="100" placeholder="e.g. Alex Johnson">
+            </div>
+
+            <div>
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" required maxlength="120" placeholder="you@example.com">
+            </div>
+
+            <div>
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" maxlength="30" placeholder="Optional">
+            </div>
+
+            <div>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required minlength="6" placeholder="At least 6 characters">
+            </div>
+
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p class="meta">After sign-up, data is saved in MySQL and can be viewed in phpMyAdmin.</p>
+        <p class="meta"><a href="index.html">Back to Home</a></p>
+    </section>
+
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const feedback = document.getElementById("form-feedback");
+
+            if (params.get("status") === "success") {
+                feedback.className = "feedback success";
+                feedback.textContent = "Signup successful. Your information was saved.";
+            } else if (params.get("status") === "error") {
+                feedback.className = "feedback error";
+                feedback.textContent = decodeURIComponent(params.get("message") || "Signup failed. Please try again.");
+            }
+        })();
+    </script>
+</body>
+</html>
